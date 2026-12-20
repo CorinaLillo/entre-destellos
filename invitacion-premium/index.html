@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boda de Gala • Edición Premium</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- APERTURA DE SOBRE CON SELLO LACRADO -->
+  <div id="sobre-overlay" class="sobre-overlay">
+    <div class="sobre-hoja-izq"></div>
+    <div class="sobre-hoja-der"></div>
+    
+    <div id="sobre-contenido" class="sobre-centro">
+      <p class="sobre-etiqueta">EDICIÓN DE GALA • INVITACIÓN EXCLUSIVA</p>
+      <h2 class="sobre-nombres">Nombre & Nombre</h2>
+      <div class="sobre-pase">
+        <span>PASE PERSONALIZADO • MESA 5</span>
+      </div>
+      <button id="btn-abrir-sobre" type="button" class="sello-lacrado" title="Romper el sello y abrir">
+        <span>ABRIR</span>
+      </button>
+      <p class="sobre-indicacion">Tocá el sello de lacre para abrir</p>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE MÚSICA -->
+  <button id="btn-musica" type="button" class="btn-musica" title="Reproducir / Pausar música">
+    <i data-lucide="music"></i>
+    <span id="texto-musica">Pausar</span>
+  </button>
+  <audio id="audio-fondo" src="img/musica.m4a" loop preload="auto"></audio>
+
+  <!-- 1. PORTADA DE GALA -->
+  <header class="portada">
+    <div class="portada-marco">
+      <p class="subtitulo">TENEMOS EL HONOR DE INVITARTE A NUESTRA BODA</p>
+      <h1 class="entrada-lenta">Nombre & Nombre</h1>
+      <p class="fecha-destacada">20 . NOVIEMBRE . 2027</p>
+      <p class="lugar-portada">BODEGA DEL VALLE • PATAGONIA</p>
+      <a href="#bienvenida" class="btn-bajar">
+        Descubrir detalles <i data-lucide="chevron-down"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. FRASE, PADRES Y PADRINOS DE BODA -->
+  <section id="bienvenida" class="seccion-frase revelar">
+    <span class="ornamento">✦</span>
+    <p class="frase">
+      "El verdadero lujo de la vida es compartir los momentos irrepetibles con quienes iluminan nuestro camino. Con la bendición de nuestras familias y padrinos, celebramos nuestra unión."
+    </p>
+    <div class="padrinos-grid">
+      <div class="padrino-col">
+        <span class="etiqueta-dorada">PADRES DE LA NOVIA</span>
+        <p>Nombre Ficticio & Nombre Ficticio</p>
+      </div>
+      <div class="divisor-vertical"></div>
+      <div class="padrino-col">
+        <span class="etiqueta-dorada">PADRES DEL NOVIO</span>
+        <p>Nombre Ficticio & Nombre Ficticio</p>
+      </div>
+      <div class="divisor-vertical"></div>
+      <div class="padrino-col">
+        <span class="etiqueta-dorada">PADRINOS DE BODA</span>
+        <p>Nombre Ficticio & Nombre Ficticio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CUENTA REGRESIVA + AGENDAR EN CALENDARIO -->
+  <section class="seccion-contador revelar">
+    <span class="etiqueta-dorada">CUENTA REGRESIVA</span>
+    <h2>El Gran Día</h2>
+    <div class="contador-caja" id="countdown">
+      <div class="tiempo-item"><span id="dias">00</span><p>Días</p></div>
+      <div class="tiempo-item"><span id="horas">00</span><p>Hs</p></div>
+      <div class="tiempo-item"><span id="minutos">00</span><p>Min</p></div>
+      <div class="tiempo-item"><span id="segundos">00</span><p>Seg</p></div>
+    </div>
+
+    <!-- Botón para agendar en Google Calendar / Apple / Outlook -->
+    <div class="calendario-box">
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Nombre+%26+Nombre&dates=20271120T203000Z/20271121T080000Z&details=Celebracion+de+Gala+en+Bodega+del+Valle&location=Bodega+del+Valle+Patagonia" target="_blank" class="btn-calendario">
+        <i data-lucide="calendar-plus"></i> Agendar en mi Calendario
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. NUESTRA HISTORIA Y GALERÍA CON ÁLBUM COMPARTIDO -->
+  <section class="seccion-historia revelar">
+    <span class="etiqueta-dorada">NUESTRA HISTORIA</span>
+    <h2>Instantes Eternos</h2>
+    <div class="galeria-editorial">
+      <div class="foto-marco">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Boda 1">
+      </div>
+      <div class="foto-marco">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Boda 2">
+      </div>
+      <div class="foto-marco">
+        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80" alt="Boda 3">
+      </div>
+    </div>
+    <a href="https://photos.google.com" target="_blank" class="btn-secundario-oscuro" style="margin-top: 28px;">
+      Ver Álbum Completo Compartido
+    </a>
+  </section>
+  <!-- 5. CRONOGRAMA Y BRINDIS -->
+  <section class="seccion-itinerario revelar">
+    <span class="etiqueta-dorada">ITINERARIO EXCLUSIVO</span>
+    <h2>Ceremonia, Brindis & Gala</h2>
+    <div class="itinerario-lista">
+      <div class="itinerario-item">
+        <div class="icono-gala"><i data-lucide="church"></i></div>
+        <h3>Ceremonia</h3>
+        <p class="hora">17:30 HS</p>
+        <p>Capilla de los Viñedos</p>
+        <a href="https://maps.google.com" target="_blank" class="btn-secundario">Ver Ubicación</a>
+      </div>
+
+      <div class="itinerario-item">
+        <div class="icono-gala"><i data-lucide="wine"></i></div>
+        <h3>Brindis & Cóctel</h3>
+        <p class="hora">19:00 HS</p>
+        <p>Terrazas al Atardecer</p>
+        <a href="https://maps.google.com" target="_blank" class="btn-secundario">Ver Ubicación</a>
+      </div>
+
+      <div class="itinerario-item">
+        <div class="icono-gala"><i data-lucide="utensils"></i></div>
+        <h3>Banquete & Gala</h3>
+        <p class="hora">21:00 HS</p>
+        <p>Cava Principal • Hasta las 05:00 hs</p>
+      </div>
+    </div>
+  </section>
+
+    <!-- 6. PASE DE ENTRADA ÚNICO (DESPLEGABLE AL TOCAR EL BOTÓN) -->
+  <section class="seccion-pase-vip revelar">
+    <span class="etiqueta-dorada">ACCESO PERSONALIZADO</span>
+    <h2>Tu Pase de Entrada</h2>
+    <p class="sub-seccion">Tocá el botón para visualizar tu código QR de ingreso y tu mesa asignada.</p>
+
+    <button id="btn-ver-pase" type="button" class="btn-principal-chico" style="margin-bottom: 24px; cursor: pointer;">
+      Ver mi Pase de Entrada
+    </button>
+
+    <div id="contenedor-ticket" class="ticket-gala oculto">
+      <div class="ticket-izq">
+        <span class="ticket-evento">BODA NOMBRE & NOMBRE</span>
+        <h3 id="ticket-nombre-invitado">Invitado Especial</h3>
+        <p class="ticket-detalle">20 de Noviembre • 17:30 hs</p>
+        <div class="ticket-mesa-badge">
+          <span>MESA ASIGNADA</span>
+          <strong id="ticket-numero-mesa">5</strong>
+        </div>
+      </div>
+      <div class="ticket-der">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=PASE-VIP-MESA-5&color=16221c&bgcolor=ffffff" alt="QR Pase Entrada">
+        <span>CÓDIGO ÚNICO</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. QR DE FOTOS ILIMITADAS + INSTAGRAM PARTICULAR -->
+  <section class="seccion-qr revelar">
+    <span class="etiqueta-dorada">ÁLBUM EN VIVO & REDES</span>
+    <h2>Subí tus Fotos sin Límite</h2>
+    <p class="sub-seccion">Escaneá el QR o ingresá directo para subir todas tus fotos y videos de la fiesta, y etiquetanos en el Instagram de la boda.</p>
+    
+    <div class="qr-contenedor">
+      <div class="qr-tarjeta">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://photos.google.com&color=16221c&bgcolor=ffffff" alt="QR Álbum Ilimitado">
+        <p class="qr-pie">ÁLBUM ILIMITADO</p>
+      </div>
+
+      <div class="qr-acciones">
+        <p class="instagram-usuario">@bodagala.nombreficticio</p>
+        <p class="hashtag-gala">#BodaGalaNombreFicticio</p>
+        <div class="botones-dobles">
+          <a href="https://photos.google.com" target="_blank" class="btn-principal-chico">Subir Fotos al Álbum</a>
+          <a href="https://instagram.com" target="_blank" class="btn-secundario-oscuro">Instagram de la Boda</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PLAYLIST COLABORATIVA EN SPOTIFY -->
+  <section class="seccion-spotify revelar">
+    <div class="icono-gala"><i data-lucide="disc-3"></i></div>
+    <span class="etiqueta-dorada">MÚSICA DE LA GALA</span>
+    <h2>Playlist Colaborativa</h2>
+    <p class="sub-seccion">Sumá tus canciones favoritas a nuestra lista oficial de Spotify.</p>
+    
+    <div class="spotify-caja">
+      <iframe style="border-radius:8px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4wta20PHgwo?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
+    <a href="https://open.spotify.com/playlist/37i9dQZF1DX4wta20PHgwo" target="_blank" class="btn-spotify">
+      <i data-lucide="music"></i> Agregar Canción en Spotify
+    </a>
+  </section>
+
+  <!-- 9. MURO DE MENSAJES Y BUENOS DESEOS -->
+    <!-- TRIVIA INTERACTIVA DE LOS NOVIOS -->
+  <section class="seccion-trivia revelar">
+    <span class="etiqueta-dorada">EXPERIENCIA INTERACTIVA</span>
+    <h2>¿Cuánto nos conocés?</h2>
+    <p class="sub-seccion">Respondé estas 3 preguntas rápidas antes de brindar juntos</p>
+    
+    <div id="trivia-caja" class="trivia-caja">
+      <p id="trivia-progreso" class="trivia-progreso">Pregunta 1 de 3</p>
+      <p id="trivia-pregunta" class="trivia-pregunta">Cargando pregunta...</p>
+      <div id="trivia-opciones" class="trivia-opciones"></div>
+      <p id="trivia-feedback" class="trivia-feedback"></p>
+    </div>
+  </section>
+
+  <section class="seccion-mensajes revelar">
+    <span class="etiqueta-dorada">LIBRO DE FIRMAS DIGITAL</span>
+    <h2>Mensajes para los Novios</h2>
+    <p class="sub-seccion">Dejanos tu saludo o deseo para este día tan especial.</p>
+
+    <form id="form-mensaje" class="formulario-rsvp" style="margin-bottom: 30px;">
+      <input type="text" id="msg-autor" placeholder="Tu nombre (Ej: Tía Marta)" required>
+      <input type="text" id="msg-texto" placeholder="Escribí tu mensaje de felicitación..." required>
+      <button type="submit" class="btn-secundario-oscuro">Publicar Mensaje</button>
+    </form>
+
+    <div id="muro-mensajes" class="muro-mensajes">
+      <div class="mensaje-item">
+        <strong>Camila R.</strong>
+        <p>"Felicidades, qué emoción. ¡Los queremos mucho!"</p>
+      </div>
+      <div class="mensaje-item">
+        <strong>Andrés y familia</strong>
+        <p>"Allá los esperamos con mucho cariño 🎉"</p>
+      </div>
+      <div class="mensaje-item">
+        <strong>Tía Marta</strong>
+        <p>"Que sea un día lleno de alegría. Un abrazo enorme."</p>
+      </div>
+    </div>
+  </section>
+
+   <!-- 10. PROTOCOLO Y ALOJAMIENTO -->
+  <section class="seccion-info-extra revelar">
+    <div class="tarjeta-info">
+      <div class="icono-gala"><i data-lucide="crown"></i></div>
+      <h3>Dress Code: Gala</h3>
+      <p class="dato-destacado">BLACK TIE / ETIQUETA</p>
+      <p class="nota">Traje oscuro para ellos; vestido largo para ellas. Blanco y marfil reservados para la novia.</p>
+    </div>
+
+    <div class="tarjeta-info">
+      <div class="icono-gala"><i data-lucide="building-2"></i></div>
+      <h3>Alojamiento & Traslados</h3>
+      <p class="dato-destacado">HOTEL BOUTIQUE PATAGONIA</p>
+      <p class="nota">Tarifa preferencial con código <strong>GALA2027</strong>. Combis desde el hotel a las <strong>17:00 hs</strong> y regreso a las <strong>05:00 hs</strong>.</p>
+      <a href="https://maps.google.com" target="_blank" class="btn-secundario-oscuro">Ver Hotel</a>
+    </div>
+
+        <div class="tarjeta-info">
+      <div class="icono-gala"><i data-lucide="sparkles"></i></div>
+      <h3>Solo Adultos</h3>
+      <p class="dato-destacado">CELEBRACIÓN SIN NIÑOS</p>
+      <p class="nota">Amamos a los más pequeños, pero deseamos que esa noche puedan relajarse y disfrutar sin preocupaciones.</p>
+    </div>
+
+  </section>
+
+
+  <!-- 10B. PRESENTE & LUNA DE MIEL (COMO SECCIÓN INDEPENDIENTE) -->
+  <section class="seccion-regalo revelar">
+    <div class="icono-gala"><i data-lucide="gift"></i></div>
+    <h2>Presente & Luna de Miel</h2>
+    <p>Tu compañía en este día es nuestro mayor regalo. Si deseás hacernos un obsequio para nuestro viaje, podés hacerlo aquí:</p>
+    
+    <button id="btn-mostrar-alias" type="button" class="btn-secundario-oscuro">Ver Datos Bancarios</button>
+    
+    <div id="caja-alias" class="caja-alias oculto">
+      <p><strong>Alias:</strong> <span id="texto-alias">BODA.GALA.2027</span></p>
+      <p><strong>CBU:</strong> 0000000000000000000000</p>
+      <p><strong>Titular:</strong> Nombre Ficticio</p>
+      <button id="btn-copiar-alias" type="button" class="btn-copiar">Copiar Alias</button>
+      <span id="msg-copiado" class="msg-copiado"></span>
+    </div>
+  </section>
+
+  <!-- 11. CONFIRMACIÓN DE ASISTENCIA -->
+  <section class="seccion-rsvp revelar">
+    <span class="etiqueta-dorada">RSVP • CONFIRMACIÓN</span>
+    <h2>Confirmá tu Asistencia</h2>
+    <p>Agradecemos tu confirmación antes del 1 de Noviembre de 2027</p>
+    
+    <form id="form-rsvp" class="formulario-rsvp">
+      <input type="text" id="rsvp-nombre" placeholder="Tu nombre y apellido" required>
+      
+      <select id="rsvp-asistencia" required>
+        <option value="Sí, voy">Sí, voy</option>
+        <option value="No puedo">No puedo</option>
+        <option value="Tal vez">Tal vez</option>
+      </select>
+
+      <select id="rsvp-cantidad" required>
+        <option value="1 invitado">1 invitado</option>
+        <option value="2 invitados">2 invitados</option>
+        <option value="3 invitados">3 invitados</option>
+        <option value="4 invitados">4 invitados</option>
+      </select>
+
+      <select id="rsvp-menu">
+        <option value="Menú de Gala Clásico">Menú de Gala Clásico</option>
+        <option value="Menú Vegetariano / Vegano">Menú Vegetariano / Vegano</option>
+        <option value="Menú Sin TACC (Celíaco)">Menú Sin TACC (Celíaco)</option>
+      </select>
+
+      <button type="submit" class="btn-principal">Confirmar Asistencia</button>
+    </form>
+  </section>
+
+  <footer>
+    <p class="firma">Nombre & Nombre</p>
+    <p class="sub-footer">20 . 11 . 2027 • EDICIÓN GALA</p>
+    <div class="credito-estudio">
+      <p class="footer-sub">Diseños Digitales · Allen, Río Negro, Argentina · Envíos a todo el país · 
+          <a href="https://wa.me/5492984873563?text=%E2%9C%A6%20Entre%20Destellos%20%E2%9C%A6%0A%C2%A1Hola!%20Estuve%20viendo%20su%20colecci%C3%B3n%20y%20me%20encantar%C3%ADa%20consultar%20por%20una%20invitaci%C3%B3n%20digital%20para%20mi%20pr%C3%B3ximo%20evento.
+" target="_blank" class="btn-luxury">Contactar por WhatsApp</a></p>
+            <p class="copyright">&copy; 2027 ✦ Entre Destellos ✦. Todos los derechos reservados.</p>
+  </div>
+  </footer>
+ 
+    </footer>
+  <script src="script.js"></script>
+
+
+</body>
+</html>
+    <p class="footer-tagline">

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación Digital - Modelo Básico</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. PORTADA PRINCIPAL -->
+  <header class="portada">
+    <div class="portada-contenido">
+      <p class="subtitulo">¡NOS CASAMOS!</p>
+      <div class="titulo-envoltura">
+        <h1 id="nombre-evento" class="escribir-bucle">Nombre & Nombre</h1>
+      </div>
+      <p class="fecha-destacada">11 . DICIEMBRE . 2027</p>
+      <a href="#detalles" class="btn-bajar">Ver invitación ↓</a>
+    </div>
+  </header>
+
+  <!-- 2. FRASE DE BIENVENIDA -->
+  <section class="seccion-frase">
+    <p class="frase">
+      "El día más esperado de nuestras vidas está llegando. Compartirlo con las personas que queremos lo convierte en inolvidable."
+    </p>
+  </section>
+
+  <!-- 3. CUENTA REGRESIVA -->
+  <section class="seccion-contador">
+    <h2>Faltan</h2>
+    <div class="contador-caja" id="countdown">
+      <div class="tiempo-item">
+        <span id="dias">00</span>
+        <p>Días</p>
+      </div>
+      <div class="tiempo-item">
+        <span id="horas">00</span>
+        <p>Hs</p>
+      </div>
+      <div class="tiempo-item">
+        <span id="minutos">00</span>
+        <p>Min</p>
+      </div>
+      <div class="tiempo-item">
+        <span id="segundos">00</span>
+        <p>Seg</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. NUESTRA HISTORIA (CARRUSEL CONTINUO SUAVE) -->
+  <section class="seccion-carrusel">
+    <h2>Nuestra Historia</h2>
+    <div class="carrusel-ventana">
+      <div class="carrusel-pista">
+        <!-- Fotos originales -->
+        <img src="imagenes/mar.jpg" alt="Historia 1">
+        <img src="imagenes/palmera.jpg" alt="Historia 2">
+        <img src="imagenes/mar.jpg" alt="Historia 3">
+        <img src="imagenes/palmera.jpg" alt="Historia 4">
+        <!-- Repetidas para que el bucle continuo nunca tenga cortes -->
+        <img src="imagenes/mar.jpg" alt="Historia 1">
+        <img src="imagenes/palmera.jpg" alt="Historia 2">
+        <img src="imagenes/mar.jpg" alt="Historia 3">
+        <img src="imagenes/palmera.jpg" alt="Historia 4">
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ¿CUÁNDO? E ITINERARIO (6 ETAPAS) -->
+  <section id="detalles" class="seccion-itinerario">
+    <div class="bloque-cuando">
+      <span class="etiqueta-superior">FECHA DEL EVENTO</span>
+      <h2>¿Cuándo?</h2>
+      <p class="fecha-texto">11 de Diciembre de 2027</p>
+    </div>
+
+    <h2>Itinerario</h2>
+    <div class="itinerario-lista">
+      <div class="itinerario-item">
+        <span class="icono">⛪</span>
+        <h3>Ceremonia</h3>
+        <p class="hora">16:15 HS</p>
+        <p>Parroquia del Valle</p>
+        <a href="https://maps.google.com" target="_blank" class="btn-secundario">Ver Mapa</a>
+      </div>
+
+      <div class="itinerario-item">
+        <span class="icono">🥂</span>
+        <h3>Recepción</h3>
+        <p class="hora">18:30 HS</p>
+        <p>Estancia Los Robles</p>
+        <a href="https://maps.google.com" target="_blank" class="btn-secundario">Ver Mapa</a>
+      </div>
+
+      <div class="itinerario-item">
+        <span class="icono">📜</span>
+        <h3>Civil</h3>
+        <p class="hora">19:00 HS</p>
+        <p>Jardín Principal</p>
+      </div>
+
+      <div class="itinerario-item">
+        <span class="icono">🍽️</span>
+        <h3>Cena</h3>
+        <p class="hora">21:00 HS</p>
+        <p>Salón Central</p>
+      </div>
+
+      <div class="itinerario-item">
+        <span class="icono">🎶</span>
+        <h3>Fiesta</h3>
+        <p class="hora">23:30 HS</p>
+        <p>Pista Principal</p>
+      </div>
+
+      <div class="itinerario-item">
+        <span class="icono">✨</span>
+        <h3>Fin de Fiesta</h3>
+        <p class="hora">05:00 HS</p>
+        <p>Cierre del evento</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DRESS CODE Y SOLO ADULTOS -->
+  <section class="seccion-info-extra">
+    <div class="tarjeta-info">
+      <span class="icono">👔</span>
+      <h3>Dress Code</h3>
+      <p class="dato-destacado">Formal</p>
+      <p class="nota">Recordá que en esta ocasión el <strong>blanco</strong> es exclusivo para los novios.</p>
+    </div>
+
+    <div class="tarjeta-info">
+      <span class="icono">🥂</span>
+      <h3>Solo Adultos</h3>
+      <p class="nota">Amamos a sus pequeños, pero queremos que ese día solo tengan que preocuparse por pasarla increíble.</p>
+    </div>
+  </section>
+
+  <!-- 7. REGALO / LUNA DE MIEL -->
+  <section class="seccion-regalo">
+    <span class="icono">✈️</span>
+    <h2>Luna de Miel</h2>
+    <p>Nuestro mejor regalo es que estés con nosotros en nuestro día, pero si querés hacernos un obsequio, podés contribuir a nuestra luna de miel.</p>
+    
+    <button id="btn-mostrar-alias" class="btn-secundario">Contribuir</button>
+    
+    <div id="caja-alias" class="caja-alias oculto">
+      <p><strong>Alias:</strong> NOMBRE.APELLIDO.BODA</p>
+      <p><strong>CBU:</strong> 0000000000000000000000</p>
+      <p><strong>Titular:</strong> Nombre Ficticio</p>
+    </div>
+  </section>
+
+  <!-- 8. CONFIRMACIÓN POR WHATSAPP -->
+  <section class="seccion-rsvp">
+    <h2>Confirmá tu Asistencia</h2>
+    <p>Antes del 11 de Noviembre 2027</p>
+    <button id="btn-whatsapp" class="btn-principal">Voy a asistir</button>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+     <p class="firma">Nombre & Nombre</p>
+    <p class="sub-footer">NUESTRA BODA • TE ESPERAMOS PARA CELEBRAR JUNTOS</p>
+    <div class="credito-estudio">
+     <p class="footer-tagline">Diseños Digitales · Allen, Río Negro, Argentina · Envíos a todo el país · 
+          <a href="https://wa.me/5492984873563?text=%E2%9C%A6%20Entre%20Destellos%20%E2%9C%A6%0A%C2%A1Hola!%20Estuve%20viendo%20su%20colecci%C3%B3n%20y%20me%20encantar%C3%ADa%20consultar%20por%20una%20invitaci%C3%B3n%20digital%20para%20mi%20pr%C3%B3ximo%20evento.
+
+" target="_blank" class="btn-luxury">Contactar por WhatsApp</a></p>
+            <p class="copyright">&copy; 2027 ✦ Entre Destellos ✦. Todos los derechos reservados.</p>
+   </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

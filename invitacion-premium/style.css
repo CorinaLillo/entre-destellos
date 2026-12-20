@@ -1,0 +1,1048 @@
+:root {
+  --color-fondo: #faf8f5;
+  --color-superficie: #f2eee7;
+  --color-bosque: #16221c;
+  --color-bosque-suave: #23332b;
+  --color-oro: #c5a059;
+  --color-oro-claro: #dfbe7d;
+  --color-borde: #dfd8cc;
+  --color-texto: #2b2927;
+  --color-texto-suave: #6e6961;
+  --color-whatsapp: #486353;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  text-align: center;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* =========================================
+   APARICIÓN PROGRESIVA Y SUAVE AL DESLIZAR
+   ========================================= */
+.revelar {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 2.4s cubic-bezier(0.16, 1, 0.36, 1), 
+              transform 2.4s cubic-bezier(0.16, 1, 0.36, 1);
+}
+
+.revelar.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================================
+   APERTURA DE SOBRE CON SELLO LACRADO
+   ========================================= */
+.sobre-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: auto;
+  transition: visibility 1.2s ease;
+}
+
+.sobre-overlay.abierto {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sobre-hoja-izq,
+.sobre-hoja-der {
+  position: absolute;
+  top: 0;
+  width: 50.5%;
+  height: 100%;
+  background: radial-gradient(circle at center, #1e2e26 0%, #111a15 100%);
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 1;
+}
+
+.sobre-hoja-izq {
+  left: 0;
+  border-right: 1px solid rgba(197, 160, 89, 0.35);
+}
+
+.sobre-hoja-der {
+  right: 0;
+  border-left: 1px solid rgba(197, 160, 89, 0.35);
+}
+
+.sobre-overlay.abierto .sobre-hoja-izq { transform: translateX(-100%); }
+.sobre-overlay.abierto .sobre-hoja-der { transform: translateX(100%); }
+
+.sobre-centro {
+  position: relative;
+  z-index: 2;
+  padding: 24px 16px;
+  max-width: 92vw;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.sobre-overlay.abierto .sobre-centro {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.sobre-etiqueta {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 3px;
+  color: var(--color-oro);
+  margin-bottom: 12px;
+}
+
+.sobre-nombres {
+  font-family: 'Alex Brush', cursive;
+  font-size: clamp(2.8rem, 11vw, 3.8rem);
+  font-weight: 400;
+  color: #faf8f5;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.sobre-pase {
+  display: inline-block;
+  border-top: 1px solid rgba(197, 160, 89, 0.45);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+  padding: 6px 12px;
+  margin-bottom: 28px;
+}
+
+.sobre-pase span {
+  font-size: 0.66rem;
+  letter-spacing: 2px;
+  color: var(--color-oro-claro);
+}
+
+.sello-lacrado {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #d8b56c, #9e7b36);
+  border: 3px double rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  color: #16221c;
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 16px auto;
+  transition: transform 0.3s;
+}
+
+.sello-lacrado:hover { transform: scale(1.06); }
+
+.sobre-indicacion {
+  font-size: 0.75rem;
+  color: rgba(250, 248, 245, 0.65);
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   BOTÓN FLOTANTE DE MÚSICA
+   ========================================= */
+.btn-musica {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 900;
+  background-color: var(--color-bosque);
+  border: 1px solid var(--color-oro);
+  color: #faf8f5;
+  padding: 9px 16px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn-musica svg,
+.btn-bajar svg,
+.btn-spotify svg,
+.btn-calendario svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* =========================================
+   PORTADA RESPONSIVE + ENTRADA LENTA Y SUAVE
+   ========================================= */
+.portada {
+  min-height: 100dvh;
+  background: linear-gradient(rgba(18, 26, 22, 0.55), rgba(18, 26, 22, 0.74)), 
+              url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=85');
+  background-size: cover;
+  background-position: center;
+  color: #faf8f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.portada-marco {
+  border: 1px solid rgba(197, 160, 89, 0.5);
+  padding: clamp(32px, 6vw, 55px) clamp(16px, 4vw, 32px);
+  max-width: 680px;
+  width: 100%;
+  background-color: rgba(22, 34, 28, 0.38);
+  backdrop-filter: blur(4px);
+}
+
+.subtitulo {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 3px;
+  font-size: clamp(0.68rem, 2.5vw, 0.78rem);
+  color: var(--color-oro-claro);
+  margin-bottom: 14px;
+}
+
+.portada h1,
+.firma {
+  font-family: 'Alex Brush', cursive;
+  font-weight: 400;
+}
+
+.portada h1 {
+  font-size: clamp(2.8rem, 11.5vw, 5.6rem);
+  line-height: 1.25;
+  margin: 10px 0 20px 0;
+  color: #ffffff;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Escritura suave, lenta y en bucle continuo (100% responsive) */
+.entrada-lenta {
+  display: inline-block;
+  max-width: 100%;
+  opacity: 0;
+}
+
+.entrada-lenta.animar-ahora {
+  animation: escrituraBucleSuave 7.5s ease-in-out infinite;
+}
+
+
+@keyframes escrituraBucleSuave {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.3;
+  }
+  45% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  85% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0.2;
+  }
+}
+
+
+.fecha-destacada {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.lugar-portada {
+  font-size: 0.74rem;
+  letter-spacing: 3px;
+  color: var(--color-oro-claro);
+  margin-bottom: 30px;
+}
+
+.btn-bajar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid var(--color-oro);
+  color: #faf8f5;
+  text-decoration: none;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  transition: all 0.3s;
+}
+
+.btn-bajar:hover {
+  background-color: var(--color-oro);
+  color: var(--color-bosque);
+}
+
+/* =========================================
+   CITA, PADRES, PADRINOS Y CONTADOR
+   ========================================= */
+.seccion-frase {
+  padding: 75px 20px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.ornamento {
+  display: block;
+  color: var(--color-oro);
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+
+.frase {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.3rem, 4vw, 1.55rem);
+  color: var(--color-bosque);
+  line-height: 1.75;
+  margin-bottom: 40px;
+}
+
+.padrinos-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-borde);
+}
+
+.divisor-vertical {
+  width: 1px;
+  height: 45px;
+  background-color: var(--color-oro);
+  opacity: 0.5;
+}
+
+@media (max-width: 650px) {
+  .divisor-vertical { display: none; }
+}
+
+.etiqueta-dorada {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--color-oro);
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.9rem, 6vw, 2.35rem);
+  font-weight: 500;
+  margin-bottom: 28px;
+  color: var(--color-bosque);
+}
+
+.seccion-contador {
+  padding: 65px 16px;
+  background-color: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.contador-caja {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(68px, 95px));
+  justify-content: center;
+  gap: 10px;
+}
+
+.tiempo-item {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  padding: 16px 6px;
+}
+
+.tiempo-item span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  font-weight: 600;
+  color: var(--color-bosque);
+  line-height: 1;
+}
+
+.tiempo-item p {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 1.5px;
+  margin-top: 8px;
+  color: var(--color-oro);
+}
+
+.calendario-box {
+  margin-top: 28px;
+}
+
+.btn-calendario {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: var(--color-bosque);
+  color: #faf8f5;
+  border: 1px solid var(--color-oro);
+  text-decoration: none;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  transition: background-color 0.3s;
+}
+
+.btn-calendario:hover {
+  background-color: var(--color-bosque-suave);
+}
+
+.btn-calendario svg {
+  color: var(--color-oro);
+}
+
+/* =========================================
+   NUESTRA HISTORIA Y GALERÍA EDITORIAL
+   ========================================= */
+.seccion-historia {
+  padding: 75px 20px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.galeria-editorial {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.foto-marco {
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid var(--color-borde);
+}
+
+.foto-marco img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================
+   CRONOGRAMA Y BRINDIS
+   ========================================= */
+.seccion-itinerario {
+  padding: 75px 20px;
+  background-color: var(--color-bosque);
+  color: #faf8f5;
+}
+
+.seccion-itinerario h2 { color: #faf8f5; }
+
+.itinerario-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.itinerario-item {
+  background-color: var(--color-bosque-suave);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  padding: 34px 20px;
+}
+
+.icono-gala {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-oro);
+  color: var(--color-oro);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 14px auto;
+  animation: flotarIcono 3.5s ease-in-out infinite;
+}
+
+@keyframes flotarIcono {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+
+
+.icono-gala svg { width: 22px; height: 22px; }
+.itinerario-item h3 {
+font-family: 'Cinzel', serif;
+font-size: 0.98rem;
+letter-spacing: 2px;
+margin-bottom: 8px;
+color: #ffffff;
+}
+.hora {
+font-family: 'Cinzel', serif;
+font-size: 0.82rem;
+letter-spacing: 2px;
+color: var(--color-oro-claro);
+margin-bottom: 6px;
+}
+/* =========================================
+PASE DE ENTRADA ÚNICO CON QR Y MESA
+========================================= */
+.seccion-pase-vip {
+padding: 75px 20px;
+background-color: var(--color-fondo);
+}
+.sub-seccion {
+max-width: 520px;
+margin: -14px auto 30px auto;
+color: var(--color-texto-suave);
+}
+.ticket-gala {
+max-width: 520px;
+margin: 0 auto;
+background-color: #ffffff;
+border: 1px solid var(--color-oro);
+display: flex;
+justify-content: space-between;
+align-items: stretch;
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+overflow: hidden;
+}
+.ticket-izq {
+flex: 1;
+padding: 28px 22px;
+text-align: left;
+border-right: 1.5px dashed var(--color-borde);
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+.ticket-evento {
+font-family: 'Cinzel', serif;
+font-size: 0.68rem;
+letter-spacing: 2.5px;
+color: var(--color-oro);
+margin-bottom: 6px;
+}
+.ticket-izq h3 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 1.65rem;
+color: var(--color-bosque);
+margin-bottom: 4px;
+}
+.ticket-detalle {
+font-size: 0.82rem;
+color: var(--color-texto-suave);
+margin-bottom: 16px;
+}
+.ticket-mesa-badge {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+background-color: var(--color-bosque);
+color: #faf8f5;
+padding: 8px 14px;
+width: fit-content;
+}
+.ticket-mesa-badge span {
+font-family: 'Cinzel', serif;
+font-size: 0.65rem;
+letter-spacing: 1.5px;
+color: var(--color-oro-claro);
+}
+.ticket-mesa-badge strong {
+font-family: 'Cinzel', serif;
+font-size: 1.1rem;
+color: #ffffff;
+}
+.ticket-der {
+padding: 24px 20px;
+background-color: var(--color-superficie);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+.ticket-der img {
+width: 115px;
+height: 115px;
+margin-bottom: 8px;
+}
+.ticket-der span {
+font-family: 'Cinzel', serif;
+font-size: 0.6rem;
+letter-spacing: 1.5px;
+color: var(--color-bosque);
+}
+@media (max-width: 500px) {
+.ticket-gala {
+flex-direction: column;
+}
+.ticket-izq {
+text-align: center;
+align-items: center;
+border-right: none;
+border-bottom: 1.5px dashed var(--color-borde);
+}
+}
+/* =========================================
+QR FOTOS ILIMITADAS + INSTAGRAM PARTICULAR
+========================================= */
+.seccion-qr {
+padding: 75px 20px;
+background-color: var(--color-superficie);
+border-top: 1px solid var(--color-borde);
+border-bottom: 1px solid var(--color-borde);
+}
+.qr-contenedor {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 32px;
+flex-wrap: wrap;
+max-width: 720px;
+margin: 0 auto;
+background-color: #ffffff;
+border: 1px solid var(--color-borde);
+padding: 32px 24px;
+}
+.qr-tarjeta {
+padding: 14px;
+border: 1px solid var(--color-oro);
+background-color: #ffffff;
+}
+.qr-tarjeta img {
+width: 160px;
+height: 160px;
+display: block;
+}
+.qr-pie {
+font-family: 'Cinzel', serif;
+font-size: 0.65rem;
+letter-spacing: 1.5px;
+color: var(--color-bosque);
+margin-top: 8px;
+font-weight: 600;
+}
+.qr-acciones {
+max-width: 340px;
+}
+.instagram-usuario {
+font-family: 'Cinzel', serif;
+font-size: 1rem;
+font-weight: 600;
+color: var(--color-bosque);
+margin-bottom: 6px;
+}
+.hashtag-gala {
+font-family: 'Cormorant Garamond', serif;
+font-style: italic;
+font-size: 1.35rem;
+color: var(--color-oro);
+margin-bottom: 18px;
+}
+.botones-dobles {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.btn-principal-chico {
+display: inline-block;
+padding: 12px 24px;
+background-color: var(--color-bosque);
+color: #faf8f5;
+border: 1px solid var(--color-oro);
+text-decoration: none;
+font-family: 'Cinzel', serif;
+font-size: 0.72rem;
+letter-spacing: 1.5px;
+}
+/* =========================================
+PLAYLIST COLABORATIVA EN SPOTIFY
+========================================= */
+.seccion-spotify {
+padding: 75px 20px;
+background-color: var(--color-fondo);
+}
+.spotify-caja {
+max-width: 520px;
+margin: 0 auto 22px auto;
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+.btn-spotify {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 13px 26px;
+background-color: var(--color-bosque);
+border: 1px solid var(--color-oro);
+color: #faf8f5;
+text-decoration: none;
+font-family: 'Cinzel', serif;
+font-size: 0.74rem;
+letter-spacing: 1.5px;
+transition: all 0.3s;
+}
+.btn-spotify:hover {
+background-color: var(--color-oro);
+color: var(--color-bosque);
+}
+/* =========================================
+MURO DE MENSAJES Y BUENOS DESEOS
+========================================= */
+.seccion-mensajes {
+padding: 75px 20px;
+background-color: var(--color-superficie);
+border-top: 1px solid var(--color-borde);
+border-bottom: 1px solid var(--color-borde);
+}
+.muro-mensajes {
+max-width: 540px;
+margin: 0 auto;
+display: flex;
+flex-direction: column;
+gap: 12px;
+text-align: left;
+}
+.mensaje-item {
+background-color: #ffffff;
+border: 1px solid var(--color-borde);
+border-left: 3px solid var(--color-oro);
+padding: 16px 20px;
+}
+.mensaje-item strong {
+font-family: 'Cinzel', serif;
+font-size: 0.8rem;
+color: var(--color-bosque);
+display: block;
+margin-bottom: 4px;
+}
+.mensaje-item p {
+font-size: 0.88rem;
+color: var(--color-texto-suave);
+font-style: italic;
+}
+/* =========================================
+PROTOCOLO, ALOJAMIENTO Y REGALOS
+========================================= */
+.seccion-info-extra {
+padding: 75px 20px;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 22px;
+max-width: 980px;
+margin: 0 auto;
+}
+.tarjeta-info {
+background-color: #ffffff;
+border: 1px solid var(--color-borde);
+padding: 36px 22px;
+}
+.tarjeta-info h3 {
+font-family: 'Cinzel', serif;
+font-size: 0.98rem;
+letter-spacing: 1.5px;
+color: var(--color-bosque);
+margin-bottom: 8px;
+}
+.dato-destacado {
+font-family: 'Cinzel', serif;
+font-size: 0.8rem;
+letter-spacing: 2px;
+color: var(--color-oro);
+font-weight: 600;
+margin-bottom: 10px;
+}
+.nota {
+font-size: 0.88rem;
+color: var(--color-texto-suave);
+}
+.caja-alias {
+background-color: var(--color-fondo);
+border: 1px solid var(--color-oro);
+padding: 18px;
+margin-top: 16px;
+}
+.caja-alias p {
+margin-bottom: 6px;
+font-size: 0.85rem;
+color: var(--color-texto);
+}
+.btn-copiar {
+margin-top: 8px;
+padding: 8px 18px;
+background-color: var(--color-bosque);
+color: #faf8f5;
+border: none;
+font-family: 'Cinzel', serif;
+font-size: 0.68rem;
+letter-spacing: 1.5px;
+cursor: pointer;
+}
+.msg-copiado {
+display: block;
+margin-top: 8px;
+font-size: 0.78rem;
+color: var(--color-whatsapp);
+font-weight: 600;
+}
+.oculto { display: none; }
+/* =========================================
+FORMULARIOS Y BOTONES GENERALES
+========================================= */
+.seccion-rsvp {
+padding: 75px 20px;
+background-color: var(--color-superficie);
+border-top: 1px solid var(--color-borde);
+}
+.seccion-rsvp p {
+max-width: 500px;
+margin: 0 auto 26px auto;
+color: var(--color-texto-suave);
+}
+.formulario-rsvp {
+display: flex;
+flex-direction: column;
+gap: 14px;
+max-width: 420px;
+margin: 0 auto;
+}
+.formulario-rsvp input,
+.formulario-rsvp select {
+background-color: #ffffff;
+border: 1px solid var(--color-borde);
+color: var(--color-texto);
+padding: 14px 16px;
+font-family: 'Montserrat', sans-serif;
+font-size: 0.88rem;
+outline: none;
+width: 100%;
+}
+.formulario-rsvp input:focus,
+.formulario-rsvp select:focus {
+border-color: var(--color-oro);
+}
+.btn-secundario {
+display: inline-block;
+margin-top: 14px;
+padding: 10px 22px;
+border: 1px solid var(--color-oro);
+color: var(--color-oro);
+background-color: transparent;
+text-decoration: none;
+font-family: 'Cinzel', serif;
+font-size: 0.7rem;
+font-weight: 600;
+letter-spacing: 2px;
+cursor: pointer;
+transition: all 0.3s;
+}
+.btn-secundario:hover {
+background-color: var(--color-oro);
+color: var(--color-bosque);
+}
+.btn-secundario-oscuro {
+display: inline-block;
+padding: 11px 22px;
+border: 1px solid var(--color-bosque);
+color: var(--color-bosque);
+background-color: transparent;
+text-decoration: none;
+font-family: 'Cinzel', serif;
+font-size: 0.7rem;
+font-weight: 600;
+letter-spacing: 1.5px;
+cursor: pointer;
+transition: all 0.3s;
+}
+.btn-secundario-oscuro:hover {
+background-color: var(--color-bosque);
+color: #faf8f5;
+}
+.btn-principal {
+background-color: var(--color-bosque);
+color: #faf8f5;
+border: 1px solid var(--color-oro);
+padding: 15px 30px;
+margin-top: 6px;
+font-family: 'Cinzel', serif;
+font-size: 0.78rem;
+font-weight: 600;
+letter-spacing: 2px;
+cursor: pointer;
+}
+footer {
+padding: 50px 20px 35px 20px;
+background-color: var(--color-bosque);
+color: #faf8f5;
+}
+footer .firma {
+font-size: clamp(2.8rem, 10vw, 3.6rem);
+color: var(--color-oro-claro);
+margin-bottom: 4px;
+}
+.sub-footer {
+font-family: 'Cinzel', serif;
+font-size: 0.72rem;
+letter-spacing: 3px;
+margin-bottom: 24px;
+}
+.credito-estudio {
+border-top: 1px solid rgba(197, 160, 89, 0.25);
+padding-top: 18px;
+font-size: 0.76rem;
+color: rgba(250, 248, 245, 0.65);
+}
+
+
+/* =========================================
+   TRIVIA INTERACTIVA (¿CUÁNTO NOS CONOCÉS?)
+   ========================================= */
+.seccion-trivia {
+  padding: 75px 20px;
+  background-color: var(--color-fondo);
+}
+
+.trivia-caja {
+  max-width: 520px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid var(--color-borde);
+  padding: 36px 22px;
+}
+
+.trivia-progreso {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 2.5px;
+  color: var(--color-oro);
+  margin-bottom: 12px;
+}
+
+.trivia-pregunta {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-bosque);
+  margin-bottom: 22px;
+}
+
+.trivia-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-opcion-trivia {
+  padding: 12px 18px;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.btn-opcion-trivia:hover {
+  border-color: var(--color-oro);
+  background-color: var(--color-superficie);
+}
+
+.trivia-feedback {
+  margin-top: 16px;
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--color-bosque);
+}
+
+
+/* =========================================
+   LLUVIA CONTINUA DE PÉTALOS SUAVES
+   ========================================= */
+.contenedor-petalos {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: hidden;
+}
+
+.petalo {
+  position: absolute;
+  top: -30px;
+  border-radius: 150% 0 150% 0;
+  opacity: 0.75;
+  animation: caerPetalo linear forwards;
+}
+
+@keyframes caerPetalo {
+  0% {
+    transform: translateY(0) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.50;
+  }
+  80% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg) translateX(45px);
+    opacity: 0;
+  }
+}
+
+.seccion-regalo {
+  padding: 75px 20px;
+  background-color: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+}
+
+.seccion-regalo p {
+  max-width: 520px;
+  margin: 0 auto 22px auto;
+  color: var(--color-texto-suave);
+}
+

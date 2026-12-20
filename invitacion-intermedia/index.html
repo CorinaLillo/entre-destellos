@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis 15 Años • VIP Pass</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CORTINA DE INGRESO VIP CON BORDE TIRA LED -->
+  <div id="pantalla-bienvenida" class="pantalla-vip">
+    <div class="vip-led-wrapper">
+      <div class="vip-card">
+        <span class="vip-tag">ALL ACCESS • VIP PASS</span>
+        <h2 class="vip-titulo">MIS 15 AÑOS</h2>
+        <p class="vip-nombre">Nombre Ficticio</p>
+        <button id="btn-entrar-fiesta" type="button" class="btn-vip-entrar">
+          <i data-lucide="sparkles"></i> Entrar a la Fiesta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE MÚSICA -->
+  <button id="btn-musica" type="button" class="btn-musica" title="Subir / Pausar música">
+    <i data-lucide="volume-2" id="icono-musica"></i>
+    <span id="texto-musica">Pausar</span>
+  </button>
+  
+  <!-- Conectado directo a tu archivo img/musica-xv.mp4 -->
+  <video id="audio-fondo" src="img/musica-xv.mp3" loop playsinline style="display: none;"></video>
+
+  <!-- 1. PORTADA PRINCIPAL (CON TU IMAGEN img/gliter.jpg) -->
+  <header class="portada">
+    <div class="portada-contenido">
+      <p class="subtitulo">MIS 15 AÑOS • NIGHT EDITION</p>
+      <div class="titulo-envoltura">
+        <h1 class="escribir-bucle">Nombre Ficticio</h1>
+      </div>
+      <p class="fecha-destacada">18 . 09 . 2027</p>
+      <a href="#inicio-recorrido" class="btn-bajar">
+        Ver invitación <i data-lucide="arrow-down"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. FRASE CON ONDA JOVEN -->
+  <section id="inicio-recorrido" class="seccion-frase">
+    <p class="frase">
+      "Se viene una noche épica. De esas que no se explican, se viven. Vení con toda la energía porque la vamos a romper."
+    </p>
+  </section>
+
+  <!-- 3. CUENTA REGRESIVA CON EFECTO GLOW -->
+  <section class="seccion-contador">
+    <h2>Falta muy poco</h2>
+    <div class="contador-caja" id="countdown">
+      <div class="tiempo-item">
+        <span id="dias" class="texto-glow">00</span>
+        <p>Días</p>
+      </div>
+      <div class="tiempo-item">
+        <span id="horas" class="texto-glow">00</span>
+        <p>Hs</p>
+      </div>
+      <div class="tiempo-item">
+        <span id="minutos" class="texto-glow">00</span>
+        <p>Min</p>
+      </div>
+      <div class="tiempo-item">
+        <span id="segundos" class="texto-glow">00</span>
+        <p>Seg</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GALERÍA MODERNA (NIGHT VIBES) -->
+  <section class="seccion-galeria-moderna">
+    <span class="etiqueta-superior">NIGHT VIBES</span>
+    <h2>Previa & Flash</h2>
+    <div class="bento-galeria">
+      <div class="foto-card grande">
+        <img src="img/gliter.jpg" alt="Fiesta luces">
+      </div>
+      <div class="foto-card">
+        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" alt="Noche amigos">
+      </div>
+      <div class="foto-card">
+        <img src="img/bola.jpg" alt="Esfera disco">
+      </div>
+      <div class="foto-card ancha">
+        <img src="https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=900&q=80" alt="DJ y pista">
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LA DATA DEL FIESTÓN (CON TU IMAGEN img/bola.jpg DE FONDO) -->
+  <section id="la-data" class="seccion-itinerario fondo-disco">
+    <span class="etiqueta-superior">AGENDATE TODO</span>
+    <h2>La Data del Fiestón</h2>
+    
+    <div class="itinerario-lista">
+      <div class="itinerario-item">
+        <div class="icono-moderno">
+          <i data-lucide="calendar-heart"></i>
+        </div>
+        <h3>¿Cuándo es?</h3>
+        <p class="hora">18 DE SEPTIEMBRE 2027</p>
+        <p>Arrancamos 21:30 HS hasta que salga el sol</p>
+      </div>
+
+      <div class="itinerario-item">
+        <div class="icono-moderno">
+          <i data-lucide="map-pin"></i>
+        </div>
+        <h3>El Spot</h3>
+        <p class="hora">SALÓN SPACE VIP</p>
+        <p>Av. Principal 1500</p>
+        <a href="https://maps.google.com" target="_blank" class="btn-secundario">Cómo llegar</a>
+      </div>
+
+      <div class="itinerario-item">
+        <div class="icono-moderno">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <h3>Look & Dress Code</h3>
+        <p class="hora">TOTAL GLAM / BLACK & SILVER</p>
+        <p>Vení facherísimo y traete unas zapas cómodas para darlo todo en la pista</p>
+      </div>
+
+      <div class="itinerario-item">
+        <div class="icono-moderno">
+          <i data-lucide="car"></i>
+        </div>
+        <h3>Traslados & Hospedaje</h3>
+        <p class="hora">COMBIS IDA Y VUELTA</p>
+        <p>Salida 21:00 hs desde Plaza Central • Hotel Sugerido: Grand Plaza</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PLAYLIST COLABORATIVA DE SPOTIFY CON JUEGO DE LUCES -->
+  <section class="seccion-canciones fondo-luces">
+    <div class="luz-ambiente luz-1"></div>
+    <div class="luz-ambiente luz-2"></div>
+    <div class="luz-ambiente luz-3"></div>
+
+    <div class="contenido-sobre-luces">
+      <div class="icono-moderno centrado">
+        <i data-lucide="disc-3"></i>
+      </div>
+      <h2>La Playlist de la Noche</h2>
+      <p>Escuchá la previa oficial y sumá directamente tus temas favoritos a nuestra lista colaborativa de Spotify.</p>
+      
+      <div class="spotify-caja">
+        <iframe style="border-radius:14px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX0Yxoavh5qJV?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+
+      <a href="https://open.spotify.com/playlist/37i9dQZF1DX0Yxoavh5qJV" target="_blank" class="btn-spotify">
+        <i data-lucide="music"></i> Agregar mi canción a Spotify
+      </a>
+    </div>
+  </section>
+
+  <!-- 7. ÁLBUM COMPARTIDO & INSTAGRAM -->
+  <section class="seccion-social">
+    <div class="icono-moderno centrado">
+      <i data-lucide="camera"></i>
+    </div>
+    <h2>Quiero ver tus fotos</h2>
+    <p>Subí todas tus fotos y videos de la fiesta a mi álbum compartido o etiquetame usando el hashtag oficial:</p>
+    <div class="hashtag-box">#XVNombreFicticio2027</div>
+    <div class="botones-sociales">
+      <a href="https://photos.google.com" target="_blank" class="btn-secundario">Ir al Álbum Compartido</a>
+      <a href="https://instagram.com" target="_blank" class="btn-secundario">Instagram del Evento</a>
+    </div>
+  </section>
+
+  <!-- 8. REGALO / COFRE -->
+  <section class="seccion-regalo">
+    <div class="icono-moderno centrado">
+      <i data-lucide="gift"></i>
+    </div>
+    <h2>Regalo</h2>
+    <p>Lo más importante es que vengas a festejar conmigo. Si querés hacerme un regalo, va a haber un cofre en el salón o podés transferir directo.</p>
+    
+    <button id="btn-mostrar-alias" type="button" class="btn-secundario">Ver Alias / CBU</button>
+    
+    <div id="caja-alias" class="caja-alias oculto">
+      <p><strong>Alias:</strong> MIS15.NOCHEVIP.OK</p>
+      <p><strong>CBU:</strong> 0000000000000000000000</p>
+      <p><strong>Titular:</strong> Nombre Ficticio</p>
+    </div>
+  </section>
+
+  <!-- 9. CONFIRMACIÓN DE ASISTENCIA -->
+  <section class="seccion-rsvp">
+    <h2>Confirmá tu Lugar</h2>
+    <p>Avisame antes del 1 de Septiembre de 2027 así no te quedás afuera</p>
+    
+    <form id="form-rsvp" class="formulario-rsvp">
+      <input type="text" id="rsvp-nombre" placeholder="Tu nombre y apellido (o Familia)" required>
+      
+      <select id="rsvp-cantidad" required>
+        <option value="1 persona">1 persona</option>
+        <option value="2 personas">2 personas</option>
+        <option value="3 personas">3 personas</option>
+        <option value="4 personas">4 personas</option>
+        <option value="5 personas">5 personas</option>
+        <option value="6 personas">6 personas</option>
+        <option value="7 personas">7 personas</option>
+        <option value="8 personas">8 personas</option>
+        <option value="9 personas">9 personas</option>
+        <option value="10 personas">10 personas</option>
+      </select>
+
+      <select id="rsvp-asistencia" required>
+        <option value="Sí, confirmo mi asistencia">¡Obvio que voy!</option>
+        <option value="Lamentablemente no podré asistir">No voy a poder ir</option>
+      </select>
+
+      <select id="rsvp-menu">
+        <option value="Menú común">Menú común</option>
+        <option value="Menú vegetariano / vegano">Menú vegetariano / vegano</option>
+        <option value="Menú sin TACC (celíaco)">Menú sin TACC (celíaco)</option>
+      </select>
+
+      <input type="text" id="rsvp-comentario" placeholder="¿Alguna alergia o data extra? (Opcional)">
+
+      <button type="submit" class="btn-principal">Confirmar Asistencia</button>
+    </form>
+
+    <div class="lista-confirmados-caja">
+      <h3>Confirmados en tiempo real (<span id="contador-confirmados">2</span>)</h3>
+      <ul id="lista-confirmados">
+        <li>✨ Sofía M. — 1 persona (Menú común)</li>
+        <li>✨ Familia Gómez — 4 personas (1 Sin TACC)</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p class="firma">Nombre Ficticio</p>
+    <p class="sub-footer">MIS 15 AÑOS • NIGHT EDITION</p>
+    <div class="credito-estudio">
+    <p class="footer-tagline">Diseños Digitales · Allen, Río Negro, Argentina · Envíos a todo el país · 
+          <a href="https://wa.me/5492984873563?text=%E2%9C%A6%20Entre%20Destellos%20%E2%9C%A6%0A%C2%A1Hola!%20Estuve%20viendo%20su%20colecci%C3%B3n%20y%20me%20encantar%C3%ADa%20consultar%20por%20una%20invitaci%C3%B3n%20digital%20para%20mi%20pr%C3%B3ximo%20evento.
+" target="_blank" class="btn-luxury">Contactar por WhatsApp</a></p>
+            <p class="copyright">&copy; 2027 ✦ Entre Destellos ✦. Todos los derechos reservados.</p>
+            </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

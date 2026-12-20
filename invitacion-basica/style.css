@@ -1,0 +1,515 @@
+:root {
+  --color-fondo: #ffffff;        /* Blanco puro limpio */
+  --color-gris-suave: #f6f6f6;   /* Gris perla muy leve para alternar bloques */
+  --color-acento: #3d4349;       /* Gris pizarra / carbón suave */
+  --color-borde: #e5e5e5;        /* Línea divisoria sutil */
+  --color-texto: #2b2b2b;        /* Negro suave de lectura */
+  --color-texto-suave: #757575;  /* Gris medio delicado */
+  --color-whatsapp: #6f8275;     /* Verde eucalipto muy leve y elegante */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  scroll-behavior: smooth;
+  overflow-x: hidden; /* Evita cualquier desborde lateral en iPhone SE y Samsung */
+  width: 100%;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* =========================================
+   2. PORTADA Y ESCRITURA ELEGANTE EN BUCLE
+   ========================================= */
+.portada {
+  min-height: 100vh;
+  min-height: 100dvh; /* Ajuste real para barras de Safari/Chrome móvil */
+  background: linear-gradient(rgba(18, 20, 22, 0.45), rgba(18, 20, 22, 0.55)), 
+              url('imagenes/mar.jpg');
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.portada-contenido {
+  width: 100%;
+  max-width: 100%;
+}
+
+.subtitulo {
+  letter-spacing: 4px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+.titulo-envoltura {
+  display: block;
+  width: 100%;
+  margin: 8px 0 18px 0;
+  overflow: hidden;
+}
+
+.portada h1,
+.firma {
+  font-family: 'Alex Brush', cursive;
+  font-weight: 400;
+}
+
+.portada h1 {
+  font-size: clamp(2.8rem, 11vw, 6.2rem);
+  line-height: 1.2;
+  padding: 0 8px;
+  max-width: 100%;
+}
+
+/* Efecto de escritura suave adaptable a cualquier ancho */
+.escribir-bucle {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal; /* Permite que nombres largos bajen de línea en pantallas de 360px */
+  word-wrap: break-word;
+  animation: escrituraBucle 6.5s ease-in-out infinite;
+}
+
+@keyframes escrituraBucle {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
+  45% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  85% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0.2;
+  }
+}
+
+.fecha-destacada {
+  font-size: 0.88rem;
+  letter-spacing: 4px;
+  margin-bottom: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  display: inline-block;
+  padding: 8px 18px;
+  max-width: 100%;
+}
+
+.btn-bajar {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 12px 28px;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+.btn-bajar:hover {
+  background-color: #ffffff;
+  color: var(--color-texto);
+}
+
+/* =========================================
+   3. FRASE DE BIENVENIDA
+   ========================================= */
+.seccion-frase {
+  padding: 70px 20px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.frase {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.3rem, 4.5vw, 1.55rem);
+  color: var(--color-acento);
+  line-height: 1.7;
+}
+
+/* =========================================
+   4. CUENTA REGRESIVA
+   ========================================= */
+.seccion-contador {
+  padding: 60px 14px;
+  background-color: var(--color-gris-suave);
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.9rem, 6vw, 2.2rem);
+  font-weight: 400;
+  margin-bottom: 28px;
+  color: var(--color-texto);
+  letter-spacing: 1px;
+}
+
+.contador-caja {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.tiempo-item {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  flex: 1;
+  min-width: 0;
+  height: 86px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.tiempo-item span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 6vw, 2.3rem);
+  font-weight: 500;
+  color: var(--color-acento);
+  line-height: 1;
+}
+
+.tiempo-item p {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 6px;
+  color: var(--color-texto-suave);
+}
+
+/* =========================================
+   5. CARRUSEL SUAVE CONTINUO ("NUESTRA HISTORIA")
+   ========================================= */
+.seccion-carrusel {
+  padding: 65px 0;
+  background-color: var(--color-fondo);
+  overflow: hidden;
+}
+
+.carrusel-ventana {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.carrusel-pista {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: desplazarCarrusel 28s linear infinite;
+}
+
+.carrusel-pista:hover {
+  animation-play-state: paused;
+}
+
+.carrusel-pista img {
+  width: 200px;
+  height: 265px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+@keyframes desplazarCarrusel {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   6. ¿CUÁNDO? E ITINERARIO (TONO ARENA COSTERA MATE)
+   ========================================= */
+.seccion-itinerario {
+  padding: 65px 18px;
+  background-color: #ede9e3;
+}
+
+.bloque-cuando {
+  margin-bottom: 50px;
+}
+
+.etiqueta-superior {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  color: #7c7770;
+  margin-bottom: 6px;
+}
+
+.bloque-cuando h2 {
+  margin-bottom: 8px;
+}
+
+.fecha-texto {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: #5f6b73;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.itinerario-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.itinerario-item {
+  background-color: #f9f8f6;
+  padding: 28px 18px;
+  border-radius: 12px;
+  border: 1px solid #dcd6cd;
+}
+
+.icono {
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 12px;
+  opacity: 0.75;
+}
+
+.itinerario-item h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #36383a;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.hora {
+  font-weight: 500;
+  letter-spacing: 2px;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+  color: #5f6b73;
+}
+
+/* =========================================
+   7. DRESS CODE Y SOLO ADULTOS
+   ========================================= */
+.seccion-info-extra {
+  padding: 65px 18px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.tarjeta-info {
+  background-color: var(--color-gris-suave);
+  padding: 34px 22px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 380px;
+  border: 1px solid var(--color-borde);
+}
+
+.tarjeta-info h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-texto);
+  margin-bottom: 10px;
+}
+
+.dato-destacado {
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 0.88rem;
+  color: var(--color-acento);
+}
+
+.nota {
+  color: var(--color-texto-suave);
+  font-size: 0.88rem;
+  margin-top: 10px;
+}
+
+/* =========================================
+   8. REGALO / LUNA DE MIEL
+   ========================================= */
+.seccion-regalo {
+  padding: 65px 18px;
+  background-color: var(--color-gris-suave);
+}
+
+.seccion-regalo p {
+  max-width: 500px;
+  margin: 0 auto 20px auto;
+  color: var(--color-texto-suave);
+}
+
+.caja-alias {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: 20px 16px;
+  max-width: 360px;
+  margin: 22px auto 0 auto;
+  word-break: break-word;
+}
+
+.caja-alias p {
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: var(--color-texto);
+}
+
+.oculto {
+  display: none;
+}
+
+/* =========================================
+   9. BOTONES, WHATSAPP DISCRETO Y FOOTER
+   ========================================= */
+.btn-secundario {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 24px;
+  border: 1px solid var(--color-acento);
+  color: var(--color-acento);
+  background-color: transparent;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-secundario:hover {
+  background-color: var(--color-acento);
+  color: #ffffff;
+}
+
+.seccion-rsvp {
+  padding: 70px 18px;
+  background-color: var(--color-fondo);
+}
+
+.seccion-rsvp p {
+  max-width: 480px;
+  margin: 0 auto 25px auto;
+  color: var(--color-texto-suave);
+  letter-spacing: 1px;
+}
+
+.btn-principal {
+  background-color: var(--color-whatsapp);
+  color: #ffffff;
+  border: none;
+  padding: 14px 32px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.btn-principal:hover {
+  background-color: #5b6d61;
+  transform: translateY(-2px);
+}
+
+footer {
+padding: 40px 18px;
+background-color: var(--color-acento);
+color: #f2f2f2;
+font-size: 0.82rem;
+letter-spacing: 1px;
+}
+footer .firma {
+font-size: clamp(2.4rem, 9vw, 3rem);
+margin-bottom: 4px;
+}
+.credito-estudio {
+margin-top: 18px;
+padding-top: 14px;
+border-top: 1px solid rgba(255, 255, 255, 0.15);
+font-size: 0.75rem;
+opacity: 0.8;
+}
+/* =========================================
+10. AJUSTES ESPECÍFICOS PANTALLAS ANGOSTAS (iPhone SE / Samsung 360px)
+========================================= */
+@media (max-width: 390px) {
+.subtitulo {
+letter-spacing: 3px;
+font-size: 0.72rem;
+}
+.fecha-destacada {
+font-size: 0.78rem;
+letter-spacing: 2.5px;
+padding: 7px 12px;
+}
+.contador-caja {
+gap: 6px;
+}
+.tiempo-item {
+height: 78px;
+border-radius: 10px;
+}
+.carrusel-pista img {
+width: 170px;
+height: 225px;
+}
+}
