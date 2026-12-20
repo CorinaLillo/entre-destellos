@@ -824,3 +824,53 @@ body {
 .card-couture .price small {
     color: #9e9992;
 }
+
+
+#palabra-suave {
+  display: inline-block;
+  padding-right: 4px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 55%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 55%, transparent 100%);
+  -webkit-mask-size: 220% 100%;
+  mask-size: 220% 100%;
+  animation: pincelBucle 5s ease-in-out infinite;
+}
+
+#destello-final {
+  display: inline-block;
+  margin-left: 2px;
+  font-size: 0.45em;
+  vertical-align: super;
+  animation: destelloBucle 5s ease-in-out infinite;
+}
+
+@keyframes pincelBucle {
+  0%, 8% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  38%, 85% {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+  96%, 100% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+
+@keyframes destelloBucle {
+  0%, 35% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-20deg);
+  }
+  45%, 80% {
+    opacity: 1;
+    transform: scale(1.1) rotate(0deg);
+    text-shadow: 0 0 8px currentColor;
+  }
+  92%, 100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(15deg);
+  }
+}
